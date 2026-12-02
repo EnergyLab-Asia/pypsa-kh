@@ -1,0 +1,4 @@
+bus,domestic,country,label,longitude,latitude,note
+KH,True,KH,Cambodia,104.9,12.5,The whole country as one node: no limits inside Cambodia.
+LA,False,LA,Laos,105.95,14.45,Imports under the PDP's Lao power purchase agreements.
+TH,False,TH,Thailand,102.1,13.85,Imports over the 500 kV line from Thailand (PDP phases 1 to 8).

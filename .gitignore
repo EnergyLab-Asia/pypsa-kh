@@ -1,0 +1,33 @@
+# Results: rebuilt by running the model
+results/
+
+# Fixed data: the source data the build scripts read (ADB report and its digitised tables, reference
+# tables, weather profiles). Kept outside git and shared separately; see README, "Fixed data".
+fixed_data/
+
+# Scenario folders made from a workbook or by hand; the two built scenarios are tracked
+scenario_data/*/
+!scenario_data/baseline/
+!scenario_data/pdp_scenario4/
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Solver files
+*.log
+*.lp
+*.mps
+*.sol
+linopy-*
+
+# Excel lock files
+~$*.xls*
+
+# Editors and operating systems
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

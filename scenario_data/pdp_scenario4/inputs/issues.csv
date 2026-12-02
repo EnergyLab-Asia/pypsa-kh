@@ -1,0 +1,10 @@
+area,issue
+scope,"Cambodia is one node: no transmission limits inside the country (the PDP's Table 6 grid plan is not modelled). Plan years 2030, 2035 and 2040 are solved one after another (myopic)."
+scenario,"PDP Scenario 4 fixed: every Table 4 project at its year; the model may build nothing more, so any shortfall shows as unserved energy."
+demand,"Demand is the PDP's medium case with energy efficiency (Tables 2-3), the demand of Scenario 4: 30,080 GWh / 4,910 MW in 2030, 41,579 / 6,783 in 2035, 54,597 / 8,903 in 2040. The hourly shape is synthetic (GEGIS), not EDC's measured load."
+fleet,"The ADB report does not list the plants standing before 2022. Their totals are worked out from the 2030 capacity it states: coal 606, hydro 1328, fuel oil 490, solar 355, biomass 26 MW, Lao imports 445 MW. Hydro is entered by plant (1,342 MW, from the WRI list), the others as one row each."
+hydro,"The report gives no hydro energy. Every plant makes MW x 0.47 (EIA national hydro generation 2021-2023), spread over the months by ERA5 runoff of 2013. One weather year."
+imports,"Imports are the PDP's contracted MW (Laos 3,095 MW from 2029; Thailand 700 MW in 2030 and 1,000 MW from 2033), at 60 USD/MWh: an assumption. Take-or-pay terms are not modelled, so the model buys only what is cheaper than its alternatives."
+costs,"Solar and gas investment are the PDP's own (Figure 5, investment over MW added: about 450 and 750 USD/kW, USD of 2019). Wind and battery costs are PyPSA technology-data; fuel prices and thermal costs are the CCG Starter Kit's. The PDP publishes no fuel prices."
+batteries,The PDP's batteries are taken as 2-hour; batteries the model builds are 4-hour.
+reliability,The PDP plans for a 20% reserve margin over the dry-season peak. The model has no reserve margin constraint: it meets every hour of one weather year at least cost.

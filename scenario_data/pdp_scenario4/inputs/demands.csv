@@ -1,0 +1,2 @@
+name,active,bus,curve,base_year,energy_growth_pct,peak_growth_pct,min_growth_pct,note
+Cambodia,True,KH,Cambodia 2025,2025,6.21,6.2,6.2,"Shape: GEGIS synthetic hourly demand, scaled to the PDP's 2025 (22,108 GWh, 3,612 MW). Each year's energy and peak: demand_targets (ADB TA 52096-001 (Feb 2024), Cambodia PDP 2022-2040, Tables 2-3, medium growth with energy efficiency). The rates are the PDP's average 2025-2040, used only for a year that has no target."

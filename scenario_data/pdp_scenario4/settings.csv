@@ -1,0 +1,13 @@
+key,value,description
+plan_years,"[2030, 2035, 2040]","The years the model plans, in order. Each needs its price columns in supply_points, default_costs and technology_costs (or the nearest earlier year's is used)."
+time.resolution_hours,1,"Hours per time step: 1, 2, 3, 4, 6 or 8. Coarser is faster and less exact."
+costs.discount_rate,0.08,Real discount rate used to turn an investment into a cost per year (0.08 = 8%).
+costs.battery_hours,4,Hours of storage of a battery the model may build.
+costs.unserved_energy,1000.0,"Cost of demand that is not met, USD/MWh."
+costs.co2_price,0.0,"A price on CO2, USD per tonne, added to the running cost of plants and imports."
+emissions.cap_mt,{},"An optional cap on the year's CO2 (imports included), MtCO2: {""2030"": 12.5, ""2040"": 8}. Empty {}: no cap."
+hydro.marginal_cost,0.01,"Running cost of hydro, USD/MWh. A small value that breaks the tie with free solar."
+planning.thermal_candidates,true,"FALSE: no dispatchable plant may grow, whatever its extendable tickbox says."
+solver.method,"""choose""","HiGHS method: choose (HiGHS decides), ipx (interior point), simplex, or hipo (needs highspy-extras)."
+solver.crossover,false,TRUE: an exact corner solution after an interior-point solve (slower).
+solver.threads,null,Solver threads. Empty (null): every core of the computer.

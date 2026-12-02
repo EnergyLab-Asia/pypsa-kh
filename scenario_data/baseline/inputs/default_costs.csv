@@ -1,0 +1,43 @@
+carrier,parameter,unit,value_2030,value_2035,value_2040,source
+coal,fuel_usd_per_mwh_th,USD per MWh of fuel (thermal),11.34,12.024,12.708,"CCG Starter Kit for Cambodia (asean-energy-model data/data-kh/ccg-starter-kit), Table 6: Coal Imports, USD/GJ x 3.6; 2035 interpolated."
+coal,vom_usd_per_mwh,USD per MWh of electricity,4.0,4.0,4.0,ASSUMPTION: a round value; the Starter Kit gives no variable O&M.
+coal,fom_pct_per_year,% of the overnight cost per year,4.0,4.0,4.0,"CCG Starter Kit for Cambodia (asean-energy-model data/data-kh/ccg-starter-kit), Table 2: fixed cost 52 USD/kW/yr over the capital cost."
+coal,overnight_usd_per_kw,USD/kW,1300.0,1300.0,1300.0,"CCG Starter Kit for Cambodia (asean-energy-model data/data-kh/ccg-starter-kit), Table 2: Coal Power Plant, USD of 2020, the same in every year."
+coal,lifetime_years,years,60.0,60.0,60.0,"CCG Starter Kit for Cambodia (asean-energy-model data/data-kh/ccg-starter-kit), Table 2."
+coal,efficiency,MWh of electricity per MWh of fuel,0.3,0.3,0.3,"CCG Starter Kit for Cambodia (asean-energy-model data/data-kh/ccg-starter-kit), Table 2: Coal Power Plant."
+coal,tco2_per_mwh_th,t CO2 per MWh of fuel,0.3406,0.3406,0.3406,"CCG Starter Kit for Cambodia (asean-energy-model data/data-kh/ccg-starter-kit), Table 7: Coal, 94.6 kg CO2/GJ."
+lng,fuel_usd_per_mwh_th,USD per MWh of fuel (thermal),37.332,37.962,38.592,"CCG Starter Kit for Cambodia (asean-energy-model data/data-kh/ccg-starter-kit), Table 6: Natural Gas Imports, USD/GJ x 3.6; 2035 interpolated."
+lng,vom_usd_per_mwh,USD per MWh of electricity,4.0,4.0,4.0,ASSUMPTION: a round value; the Starter Kit gives no variable O&M.
+lng,fom_pct_per_year,% of the overnight cost per year,4.0,4.0,4.0,"CCG Starter Kit for Cambodia (asean-energy-model data/data-kh/ccg-starter-kit), Table 2: fixed cost 40 USD/kW/yr over the capital cost."
+lng,overnight_usd_per_kw,USD/kW,1000.0,1000.0,1000.0,"CCG Starter Kit for Cambodia (asean-energy-model data/data-kh/ccg-starter-kit), Table 2: Gas Power Plant (CCGT), USD of 2020, the same in every year."
+lng,lifetime_years,years,30.0,30.0,30.0,"CCG Starter Kit for Cambodia (asean-energy-model data/data-kh/ccg-starter-kit), Table 2."
+lng,efficiency,MWh of electricity per MWh of fuel,0.55,0.55,0.55,"CCG Starter Kit for Cambodia (asean-energy-model data/data-kh/ccg-starter-kit), Table 2: Gas Power Plant (CCGT)."
+lng,tco2_per_mwh_th,t CO2 per MWh of fuel,0.202,0.202,0.202,"CCG Starter Kit for Cambodia (asean-energy-model data/data-kh/ccg-starter-kit), Table 7: Natural Gas, 56.1 kg CO2/GJ."
+gas,fuel_usd_per_mwh_th,USD per MWh of fuel (thermal),37.332,37.962,38.592,"CCG Starter Kit for Cambodia (asean-energy-model data/data-kh/ccg-starter-kit), Table 6: Natural Gas Imports, USD/GJ x 3.6; 2035 interpolated."
+gas,vom_usd_per_mwh,USD per MWh of electricity,4.0,4.0,4.0,ASSUMPTION: a round value; the Starter Kit gives no variable O&M.
+gas,fom_pct_per_year,% of the overnight cost per year,4.0,4.0,4.0,"CCG Starter Kit for Cambodia (asean-energy-model data/data-kh/ccg-starter-kit), Table 2: fixed cost 40 USD/kW/yr over the capital cost."
+gas,overnight_usd_per_kw,USD/kW,1000.0,1000.0,1000.0,"CCG Starter Kit for Cambodia (asean-energy-model data/data-kh/ccg-starter-kit), Table 2: Gas Power Plant (CCGT), USD of 2020, the same in every year."
+gas,lifetime_years,years,30.0,30.0,30.0,"CCG Starter Kit for Cambodia (asean-energy-model data/data-kh/ccg-starter-kit), Table 2."
+gas,efficiency,MWh of electricity per MWh of fuel,0.55,0.55,0.55,"CCG Starter Kit for Cambodia (asean-energy-model data/data-kh/ccg-starter-kit), Table 2: Gas Power Plant (CCGT)."
+gas,tco2_per_mwh_th,t CO2 per MWh of fuel,0.202,0.202,0.202,"CCG Starter Kit for Cambodia (asean-energy-model data/data-kh/ccg-starter-kit), Table 7: Natural Gas, 56.1 kg CO2/GJ."
+hfo,fuel_usd_per_mwh_th,USD per MWh of fuel (thermal),55.98,62.082,68.184,"CCG Starter Kit for Cambodia (asean-energy-model data/data-kh/ccg-starter-kit), Table 6: Heavy Fuel Oil Imports, USD/GJ x 3.6; 2035 interpolated."
+hfo,vom_usd_per_mwh,USD per MWh of electricity,5.0,5.0,5.0,ASSUMPTION: a round value; the Starter Kit gives no variable O&M.
+hfo,fom_pct_per_year,% of the overnight cost per year,1.3393,1.3393,1.3393,"CCG Starter Kit for Cambodia (asean-energy-model data/data-kh/ccg-starter-kit), Table 2: fixed cost 18 USD/kW/yr over the capital cost."
+hfo,overnight_usd_per_kw,USD/kW,1344.0,1344.0,1344.0,"CCG Starter Kit for Cambodia (asean-energy-model data/data-kh/ccg-starter-kit), Table 2: Oil Fired Gas Turbine (SCGT), USD of 2020, the same in every year."
+hfo,lifetime_years,years,50.0,50.0,50.0,"CCG Starter Kit for Cambodia (asean-energy-model data/data-kh/ccg-starter-kit), Table 2."
+hfo,efficiency,MWh of electricity per MWh of fuel,0.4,0.4,0.4,"CCG Starter Kit for Cambodia (asean-energy-model data/data-kh/ccg-starter-kit), Table 2: Oil Fired Gas Turbine (SCGT)."
+hfo,tco2_per_mwh_th,t CO2 per MWh of fuel,0.2786,0.2786,0.2786,"CCG Starter Kit for Cambodia (asean-energy-model data/data-kh/ccg-starter-kit), Table 7: Heavy Fuel Oil, 77.4 kg CO2/GJ."
+diesel,fuel_usd_per_mwh_th,USD per MWh of fuel (thermal),63.972,70.938,77.904,"CCG Starter Kit for Cambodia (asean-energy-model data/data-kh/ccg-starter-kit), Table 6: Light Fuel Oil Imports, USD/GJ x 3.6; 2035 interpolated."
+diesel,vom_usd_per_mwh,USD per MWh of electricity,5.0,5.0,5.0,ASSUMPTION: a round value; the Starter Kit gives no variable O&M.
+diesel,fom_pct_per_year,% of the overnight cost per year,1.5,1.5,1.5,"CCG Starter Kit for Cambodia (asean-energy-model data/data-kh/ccg-starter-kit), Table 2: fixed cost 18 USD/kW/yr over the capital cost."
+diesel,overnight_usd_per_kw,USD/kW,1200.0,1200.0,1200.0,"CCG Starter Kit for Cambodia (asean-energy-model data/data-kh/ccg-starter-kit), Table 2: Light Fuel Oil Power Plant, USD of 2020, the same in every year."
+diesel,lifetime_years,years,50.0,50.0,50.0,"CCG Starter Kit for Cambodia (asean-energy-model data/data-kh/ccg-starter-kit), Table 2."
+diesel,efficiency,MWh of electricity per MWh of fuel,0.4,0.4,0.4,"CCG Starter Kit for Cambodia (asean-energy-model data/data-kh/ccg-starter-kit), Table 2: Light Fuel Oil Power Plant."
+diesel,tco2_per_mwh_th,t CO2 per MWh of fuel,0.2495,0.2495,0.2495,"CCG Starter Kit for Cambodia (asean-energy-model data/data-kh/ccg-starter-kit), Table 7: Light Fuel Oil, 69.3 kg CO2/GJ."
+biomass,fuel_usd_per_mwh_th,USD per MWh of fuel (thermal),4.824,4.824,4.824,"CCG Starter Kit for Cambodia (asean-energy-model data/data-kh/ccg-starter-kit), Table 6: Biomass Extraction, USD/GJ x 3.6; 2035 interpolated."
+biomass,vom_usd_per_mwh,USD per MWh of electricity,5.0,5.0,5.0,ASSUMPTION: a round value; the Starter Kit gives no variable O&M.
+biomass,fom_pct_per_year,% of the overnight cost per year,2.5091,2.5091,2.5091,"CCG Starter Kit for Cambodia (asean-energy-model data/data-kh/ccg-starter-kit), Table 2: fixed cost 69 USD/kW/yr over the capital cost."
+biomass,overnight_usd_per_kw,USD/kW,2750.0,2750.0,2750.0,"CCG Starter Kit for Cambodia (asean-energy-model data/data-kh/ccg-starter-kit), Table 2: Biomass Power Plant, USD of 2020, the same in every year."
+biomass,lifetime_years,years,25.0,25.0,25.0,"CCG Starter Kit for Cambodia (asean-energy-model data/data-kh/ccg-starter-kit), Table 2."
+biomass,efficiency,MWh of electricity per MWh of fuel,0.38,0.38,0.38,"CCG Starter Kit for Cambodia (asean-energy-model data/data-kh/ccg-starter-kit), Table 2: Biomass Power Plant."
+biomass,tco2_per_mwh_th,t CO2 per MWh of fuel,0.0,0.0,0.0,ASSUMPTION: biomass CO2 is counted as zero (biogenic).

@@ -1,0 +1,111 @@
+year_online,project,technology,capacity_mw,province
+2022,Han Seng Phase 1 & 2,Coal,130.0,Oddar Meanchey
+2022,Han Seng Phase 3,Coal,130.0,Oddar Meanchey
+2022,CIIDG 2 - Phase 1,Coal,350.0,Sihanoukville
+2022,KCN Solar-Phase-1,Solar PV,60.0,Kampong Chhnang
+2023,CIIDG 2 - Phase 2,Coal,350.0,Sihanoukville
+2023,Royal Group Coal - Phase 1,Coal,350.0,Koh Kong
+2023,KCN_Solar-Phase-2,Solar PV,40.0,Kampong Chhnang
+2024,Royal Group Coal - Phase 2,Coal,350.0,Koh Kong
+2024,Generic Solar -1 KCN,Solar PV,60.0,Kampong Chhnang
+2025,Import Laos PPA (500 MW),Laos Imports,250.0,Stung Treng
+2025,Import Laos PPA (600 MW) - Phase 1,Laos Imports,300.0,Stung Treng
+2025,KPS Solar,Solar PV,100.0,Kampong Speu
+2025,Generic Solar -1 PST,Solar PV,90.0,Pursat
+2025,Battery Energy Storage Plant (BESS),BESS,20.0,To be determined
+2025,Biomass Plant,Biomass,22.0,Phnom Penh
+2026,Stung Pursat 1,Hydro,80.0,Pursat
+2026,Upper Tatay,Hydro,150.0,Koh Kong
+2026,Import Laos PPA (600 MW) - Phase 2,Laos Imports,300.0,Stung Treng
+2026,Import Thailand 500 kV - Phase 1,Thailand Imports,300.0,Banteay Meanchey
+2026,Generic Solar -2 PST,Solar PV,60.0,Pursat
+2026,Biomass Plant,Biomass,10.0,Phnom Penh
+2027,Import Laos PPA (1800 MW) - Phase 1,Laos Imports,300.0,Stung Treng
+2027,Import Laos PPA (1800 MW) - Phase 2,Laos Imports,300.0,Stung Treng
+2027,Import Thailand 500 kV - Phase 2,Thailand Imports,100.0,Banteay Meanchey
+2027,Generic Solar -1 SVR,Solar PV,30.0,Svay Rieng
+2027,Generic Solar -1 PV,Solar PV,40.0,Prey Veng
+2027,Biomass Plant,Biomass,10.0,Phnom Penh
+2028,Import Laos PPA (1800 MW) - Phase 3,Laos Imports,300.0,Stung Treng
+2028,Import Laos PPA (1800 MW) - Phase 4,Laos Imports,300.0,Stung Treng
+2028,Import Thailand 500 kV - Phase 3,Thailand Imports,100.0,Banteay Meanchey
+2028,Generic Solar - 2 SVR,Solar PV,30.0,Svay Rieng
+2028,Generic Solar -2 PV,Solar PV,40.0,Prey Veng
+2028,Biomass Plant,Biomass,10.0,Phnom Penh
+2028,Battery Energy Storage Plant (BESS) - 1,BESS,40.0,To be determined
+2029,Import Laos PPA (1800 MW) - Phase 5,Laos Imports,300.0,Stung Treng
+2029,Import Laos PPA (1800 MW) - Phase 6,Laos Imports,300.0,Stung Treng
+2029,Import Thailand 500 kV - Phase 4,Thailand Imports,100.0,Banteay Meanchey
+2029,Generic Solar - 2 KCN,Solar PV,50.0,Kampong Chhnang
+2029,Biomass Plant,Biomass,10.0,Phnom Penh
+2029,Battery Energy Storage Plant (BESS) - 2,BESS,40.0,To be determined
+2030,Import Thailand 500 kV - Phase 5,Thailand Imports,100.0,Banteay Meanchey
+2030,Generic Solar - 3 KCN,Solar PV,50.0,Kampong Chhnang
+2030,Biomass Plant,Biomass,10.0,Phnom Penh
+2030,Battery Energy Storage Plant (BESS) - 3,BESS,100.0,To be determined
+2031,Import Thailand 500 kV - Phase 6,Thailand Imports,100.0,Banteay Meanchey
+2031,Generic Solar - 3 KCN,Solar PV,60.0,Kampong Chhnang
+2031,Biomass Plant,Biomass,10.0,Phnom Penh
+2032,Middle Stung Russei Chrum,Hydro,70.0,Koh Kong
+2032,Stung Veal Thmor Kambot,Hydro,100.0,Koh Kong
+2032,Import Thailand 500 kV - Phase 7,Thailand Imports,100.0,Banteay Meanchey
+2032,Generic Solar - 1 KPS,Solar PV,60.0,Kampong Speu
+2032,Biomass Plant,Biomass,10.0,Phnom Penh
+2033,Lower Srepok 3A,Hydro,270.0,Stung Treng
+2033,Lower Srepok 3B,Hydro,68.0,Stung Treng
+2033,Import Thailand 500 kV - Phase 8,Thailand Imports,100.0,Banteay Meanchey
+2033,Generic Solar - 4 KCN,Solar PV,60.0,Kampong Chhnang
+2033,Biomass Plant,Biomass,10.0,Phnom Penh
+2034,Lower Srepok 4,Hydro,48.0,Stung Treng
+2034,Prek Liang,Hydro,75.0,Ratanakiri
+2034,Generic Solar - 1 KPT,Solar PV,60.0,Kampong Thom
+2034,Biomass Plant,Biomass,10.0,Phnom Penh
+2034,Battery Energy Storage Plant (BESS) - 4,BESS,100.0,To be determined
+2035,Prek Liang - 2,Hydro,66.0,Ratanakiri
+2035,Generic Solar - 1 PP,Solar PV,60.0,Phnom Penh
+2035,Biomass Plant,Biomass,10.0,Phnom Penh
+2036,Stung Meteuk 1,Hydro,58.0,Pursat
+2036,Stung Meteuk 2,Hydro,90.0,Pursat
+2036,CCGT 1 / ICE 1,CCGT/ICE,300.0,Sihanoukville
+2036,Generic Solar - 5 KCN,Solar PV,100.0,Kampong Chhnang
+2036,Biomass Plant,Biomass,10.0,Phnom Penh
+2037,Lower Sekong,Hydro,190.0,Stung Treng
+2037,CCGT 2 / ICE 2,CCGT/ICE,300.0,Sihanoukville
+2037,Generic Solar - 1 KCM,Solar PV,100.0,Kampong Cham
+2037,Generic Solar - 2 KPS,Solar PV,100.0,Kampong Speu
+2037,Generic Solar - 2 KPT,Solar PV,100.0,Kampong Thom
+2037,Generic Solar - 2 PP,Solar PV,50.0,Phnom Penh
+2037,Battery Energy Storage Plant (BESS) - 5,BESS,120.0,To be determined
+2037,Biomass Plant,Biomass,10.0,Phnom Penh
+2038,Battambang 2,Hydro,40.0,Battambang
+2038,Generic Solar - 3 SVR,Solar PV,50.0,Svay Rieng
+2038,Generic Solar - 2 KCM,Solar PV,50.0,Kampong Cham
+2038,Generic Solar - 6 KCN,Solar PV,50.0,Kampong Chhnang
+2038,Generic Solar - 3 KPS,Solar PV,50.0,Kampong Speu
+2038,Generic Solar - 3 KPT,Solar PV,100.0,Kampong Thom
+2038,Generic Solar - 3 PP,Solar PV,100.0,Phnom Penh
+2038,Generic Solar - 3 PST,Solar PV,50.0,Pursat
+2038,Generic Solar - 1 SR,Solar PV,50.0,Siem Reap
+2038,Biomass Plant,Biomass,10.0,Phnom Penh
+2039,Lower Sesan 3,Hydro,220.0,Ratanakiri
+2039,CCGT 3 / ICE 3,CCGT/ICE,300.0,Sihanoukville
+2039,Generic Solar - 1 BMC,Solar PV,50.0,Banteay Meanchey
+2039,Generic Solar - 1 BTB,Solar PV,50.0,Battambang
+2039,Generic Solar - 3 KCM,Solar PV,50.0,Kampong Cham
+2039,Generic Solar - 4 KPS,Solar PV,50.0,Kampong Speu
+2039,Generic Solar - 4 KPT,Solar PV,100.0,Kampong Thom
+2039,Generic Solar - 4 PP,Solar PV,50.0,Phnom Penh
+2039,Generic Solar - 4 PST,Solar PV,50.0,Pursat
+2039,Generic Solar - 2 SR,Solar PV,50.0,Siem Reap
+2039,Battery Energy Storage Plant (BESS) - 6,BESS,100.0,To be determined
+2039,Biomass Plant,Biomass,10.0,Phnom Penh
+2040,Lower Stung Touch,Hydro,50.0,Stung Treng
+2040,Upper Stung Touch,Hydro,70.0,Stung Treng
+2040,Generic Solar - 2 BMC,Solar PV,50.0,Banteay Meanchey
+2040,Generic Solar - 2 BTB,Solar PV,50.0,Battambang
+2040,Generic Solar - 4 KCM,Solar PV,100.0,Kampong Cham
+2040,Generic Solar - 5 KPS,Solar PV,50.0,Kampong Speu
+2040,Generic Solar - 5 KPT,Solar PV,100.0,Kampong Thom
+2040,Generic Solar - 5 PST,Solar PV,100.0,Pursat
+2040,Battery Energy Storage Plant (BESS) - 7,BESS,100.0,To be determined
+2040,Biomass Plant,Biomass,10.0,Phnom Penh

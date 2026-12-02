@@ -1,0 +1,24 @@
+# conda env create -f environment.yml
+# conda activate pypsa-kh
+# (The PyPSA-LA environment, pypsa-la, has everything here too and runs this model as it is.)
+name: pypsa-kh
+channels:
+  - conda-forge
+  - nodefaults
+dependencies:
+  - python=3.12
+  # model
+  - pypsa=1.3.*
+  - linopy=0.9.*
+  - highspy=1.15.1
+  - numpy
+  - pandas>=2.2
+  - xarray
+  - netcdf4
+  # inputs: the Excel workbook
+  - openpyxl
+  # report
+  - plotly>=6
+  # tests
+  - pytest
+  # src/tools/digitise_adb_pdp.py also needs pdftotext (xpdf 4 or poppler) on the PATH

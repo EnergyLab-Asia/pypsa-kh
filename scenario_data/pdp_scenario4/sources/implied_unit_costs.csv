@@ -1,0 +1,13 @@
+technology,period,investment_musd,added_mw,implied_usd_per_kw
+Coal,committed 2022-25,2254,1660.0,1358.0
+Coal,planned 2026-40,0,0.0,
+Hydro,committed 2022-25,0,0.0,
+Hydro,planned 2026-40,4137,1645.0,2515.0
+CCGT/ICE,committed 2022-25,0,0.0,
+CCGT/ICE,planned 2026-40,676,900.0,751.0
+Biomass,committed 2022-25,50,22.0,2273.0
+Biomass,planned 2026-40,335,150.0,2233.0
+Solar PV,committed 2022-25,224,350.0,640.0
+Solar PV,planned 2026-40,1110,2450.0,453.0
+BESS,committed 2022-25,12,20.0,600.0
+BESS,planned 2026-40,463,600.0,772.0

@@ -1,0 +1,879 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>__TITLE__</title>
+<style>
+  :root {
+    color-scheme: light;
+    --ink: #1f2a37;
+    --muted: #5b6573;
+    --title: #1f497d;
+    --line: #e3e7ed;
+    --panel: #f5f7fa;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-padding-top: 108px; }
+  body { margin: 0; background: #fff; color: var(--ink); font: 14px/1.5 Calibri, Carlito, Arial, sans-serif; }
+  header, main { max-width: 1400px; margin: 0 auto; padding: 0 20px; }
+  header { padding-top: 22px; }
+  h1 { margin: 0; color: var(--title); font-size: 28px; }
+  h2 { margin: 34px 0 6px; padding-bottom: 4px; color: var(--title); font-size: 20px; border-bottom: 1px solid var(--line); }
+  h3 { margin: 12px 0 2px; color: var(--title); font-size: 15px; }
+  p { max-width: 1100px; }
+  .sub, .note { color: var(--muted); }
+  .note { font-size: 13px; margin: 3px 0 8px; }
+  .bar { position: sticky; top: 0; z-index: 20; background: #fff; border-bottom: 1px solid var(--line); }
+  .bar .inner { max-width: 1400px; margin: 0 auto; padding: 8px 20px; }
+  .controls { display: flex; flex-wrap: wrap; gap: 14px; align-items: flex-end; }
+  .controls label { display: flex; flex-direction: column; color: var(--muted); font-size: 12px; max-width: 100%; }
+  select { font: inherit; color: var(--ink); padding: 4px 8px; border: 1px solid var(--line); border-radius: 6px; background: #fff; max-width: 100%; }
+  nav { display: flex; gap: 12px; overflow-x: auto; white-space: nowrap; padding-top: 6px; font-size: 13px; }
+  nav a { color: var(--title); text-decoration: none; }
+  nav a:hover { text-decoration: underline; }
+  .tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin: 12px 0; }
+  .tile { background: var(--panel); border-radius: 8px; padding: 10px 12px; }
+  .tile span { display: block; color: var(--muted); font-size: 12px; }
+  .tile b { display: block; font-size: 22px; }
+  .tile small { color: var(--muted); }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(500px, 100%), 1fr)); gap: 8px 22px; }
+  .grid > div, .wide { min-width: 0; }
+  .chart { width: 100%; height: 360px; }
+  .chart.tall { height: 470px; }
+  .scroll { overflow: auto; max-height: 480px; margin: 6px 0 10px; }
+  table { border-collapse: collapse; width: 100%; font-size: 13px; }
+  th { position: sticky; top: 0; background: #fff; color: var(--title); text-align: left; padding: 5px 8px; border-bottom: 1px solid #b9c2ce; vertical-align: bottom; }
+  td { padding: 4px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  summary { cursor: pointer; color: var(--title); padding: 5px 0; }
+  ul.findings { padding-left: 20px; max-width: 1100px; }
+  .data-controls { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: flex-end; margin: 8px 0; }
+  .data-controls label { display: flex; flex-direction: column; color: var(--muted); font-size: 12px; }
+  .data-controls input { font: inherit; padding: 4px 8px; border: 1px solid var(--line); border-radius: 6px; min-width: 220px; }
+  button { font: inherit; color: var(--title); padding: 4px 12px; border: 1px solid #b9c2ce; border-radius: 6px; background: #fff; cursor: pointer; }
+  button:hover:not(:disabled) { background: var(--panel); }
+  button:disabled { color: #9aa3af; cursor: default; }
+  .scroll.data { max-height: 620px; }
+  code { background: var(--panel); padding: 1px 4px; border-radius: 4px; font-size: 12.5px; }
+  @media (max-width: 700px) { .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+</style>
+<script>__PLOTLY__</script>
+</head>
+<body>
+<header>
+  <h1 id="title"></h1>
+  <p class="sub" id="subtitle"></p>
+</header>
+
+<div class="bar"><div class="inner">
+  <div class="controls">
+    <label>Plan year<select id="pick-year"></select></label>
+    <label>Area<select id="pick-area"></select></label>
+  </div>
+  <nav>
+    <a href="#findings">Findings</a><a href="#pathway">Pathway</a><a href="#network">Network</a>
+    <a href="#capacity">Capacity</a><a href="#pdp">Compared with the PDP</a><a href="#energy">Energy</a><a href="#demand">Demand</a>
+    <a href="#hydro">Hydro</a><a href="#dispatch">Dispatch</a><a href="#trade">Interconnections</a>
+    <a href="#prices">Prices</a><a href="#costs">Costs</a><a href="#plants">Plants</a>
+    <a href="#inputs">Inputs and issues</a><a href="#files">All data</a>
+  </nav>
+</div></div>
+
+<main>
+  <div class="tiles" id="tiles"></div>
+
+  <h2 id="findings">Findings</h2>
+  <ul class="findings" id="list-findings"></ul>
+
+  <h2 id="pathway">Pathway: every plan year</h2>
+  <p class="note">Each plan year is solved on its own, in order (myopic). What a year builds stays for its lifetime and keeps the
+    cost of the year it was built in. The Area selector applies to capacity and supply; costs and emissions are national.</p>
+  <div class="grid">
+    <div><h3>Installed capacity, MW</h3><div class="chart" id="c-path-capacity"></div></div>
+    <div><h3>Supply and demand, GWh</h3><div class="chart" id="c-path-energy"></div></div>
+    <div><h3>Built by the model in each plan year, MW</h3><div class="chart" id="c-path-built"></div></div>
+    <div><h3>System cost, million USD a year</h3><div class="chart" id="c-path-cost"></div></div>
+    <div><h3>Emissions (Mt CO2) and renewable share (%)</h3><div class="chart" id="c-path-emissions"></div></div>
+    <div><h3>Key figures by plan year</h3><div class="scroll" id="t-system"></div></div>
+  </div>
+
+  <h2 id="network">Network</h2>
+  <p class="note">The two Cambodian nodes and the neighbours. Line labels: net energy over the year and its direction.</p>
+  <div class="grid">
+    <div><h3>Nodes and net flows, GWh</h3><div class="chart tall" id="c-network"></div></div>
+    <div><h3>Energy balance by node, GWh</h3><div class="scroll" id="t-regions"></div></div>
+  </div>
+
+  <h2 id="capacity">Capacity</h2>
+  <div class="grid">
+    <div><h3>Installed capacity by node, MW</h3><div class="chart" id="c-capacity"></div></div>
+    <div><h3>Built by the model and standing, by year of build, MW</h3><div class="chart" id="c-vintage"></div></div>
+  </div>
+  <h3>What the model may build: built against limits</h3>
+  <div class="scroll" id="t-candidates"></div>
+
+  <h2 id="pdp">Compared with the PDP</h2>
+  <p>Installed MW by technology: the Power Development Master Plan 2022-2040 (ADB, Scenario 4: the fleet before 2022
+     plus Table 4's projects online by the year) beside this run. Imports are MW of import capacity. Hydro differs by
+     about 14 MW because the model's existing plants are entered by name.</p>
+  <div class="scroll" id="t-pdp"></div>
+
+  <h2 id="energy">Energy</h2>
+  <div class="grid">
+    <div><h3>Supply by node, GWh</h3><div class="chart" id="c-energy"></div></div>
+    <div><h3>Supply by month, Cambodia, GWh</h3><div class="chart" id="c-monthly"></div></div>
+  </div>
+
+  <h2 id="demand">Demand</h2>
+  <div class="grid">
+    <div><h3>Average day, MW</h3><div class="chart" id="c-demand-day"></div></div>
+    <div><h3>Monthly mean, MW</h3><div class="chart" id="c-demand-month"></div></div>
+    <div><h3>Load duration, MW</h3><div class="chart" id="c-demand-duration"></div></div>
+    <div><h3>Demand by node and year</h3><div class="scroll" id="t-demand"></div></div>
+  </div>
+
+  <h2 id="hydro">Hydro</h2>
+  <p class="note">Each plant has an energy budget for each month (annual energy x the month's share). A run-of-river plant is
+    also held to the month's average power.</p>
+  <div class="grid">
+    <div><h3>Monthly budget and use, GWh</h3><div class="chart" id="c-hydro"></div></div>
+    <div><h3>Every plant</h3><div class="scroll" id="t-hydro"></div></div>
+  </div>
+
+  <h2 id="dispatch">Dispatch</h2>
+  <div class="wide"><h3>Through the year, MW (drag to zoom, double-click to reset)</h3><div class="chart tall" id="c-hourly"></div></div>
+  <div class="grid">
+    <div><h3>Average day, dry season (November to April)</h3><div class="chart" id="c-day-dry"></div></div>
+    <div><h3>Average day, wet season (May to October)</h3><div class="chart" id="c-day-wet"></div></div>
+  </div>
+
+  <h2 id="trade">Interconnections and trade</h2>
+  <div class="grid">
+    <div><h3>Energy sent, by link, GWh</h3><div class="chart" id="c-links"></div></div>
+    <div><h3>Hours at the limit, by link</h3><div class="chart" id="c-congestion"></div></div>
+  </div>
+  <div class="scroll" id="t-links"></div>
+
+  <h2 id="prices">Prices</h2>
+  <p class="note">The marginal price of a node: what one more MWh of demand there would cost the system in that hour.</p>
+  <div class="grid">
+    <div><h3>Price duration, USD/MWh</h3><div class="chart" id="c-price"></div></div>
+    <div><h3>Monthly mean price, USD/MWh</h3><div class="chart" id="c-price-month"></div></div>
+  </div>
+
+  <h2 id="costs">Costs</h2>
+  <p class="note">Running: fuel, O&amp;M, imports and link charges. Capital: what the model built, at the price of the year it was
+    built in. The capital of plants that stand today is sunk and left out.</p>
+  <div class="grid">
+    <div><h3>Annual cost by technology, million USD</h3><div class="chart" id="c-costs"></div></div>
+    <div><h3>Every cost item</h3><div class="scroll" id="t-costs"></div></div>
+  </div>
+  <h3>The costs the model used in this plan year</h3>
+  <div class="scroll" id="t-input-costs"></div>
+
+  <h2 id="plants">Plants</h2>
+  <p class="note">Every plant in the chosen area and plan year, with what it generated.</p>
+  <div class="scroll" id="t-plants"></div>
+
+  <h2 id="inputs">Inputs and open issues</h2>
+  <h3>Open issues and assumptions</h3><div class="scroll" id="t-issues"></div>
+  <h3>Settings</h3><div class="scroll" id="t-settings"></div>
+  <div id="input-tables"></div>
+
+  <h2 id="files">All data</h2>
+  <p>Every input the run read and every result it wrote is held inside this page. Choose a file to see it as a table,
+     and save it as a CSV file to work with it elsewhere. <span id="data-total"></span></p>
+  <div class="data-controls">
+    <label>File<select id="pick-file"></select></label>
+    <label>Show rows that contain<input id="data-filter" type="search" placeholder="for example Laos or Solar"></label>
+    <button id="data-previous">Previous</button>
+    <button id="data-next">Next</button>
+    <button id="data-save">Save this file as CSV</button>
+  </div>
+  <p class="note" id="data-what"></p>
+  <p class="note" id="data-count"></p>
+  <div class="scroll data" id="t-data"></div>
+  <details><summary>Every file in this page</summary><div class="scroll" id="t-files"></div></details>
+  <p class="note" id="footer"></p>
+</main>
+
+<script>
+const D = __DATA__;
+const state = { year: D.plan_years[0], area: "KH" };
+
+// =============================================================================================
+// Helpers
+// =============================================================================================
+const fmt = (value, decimals = 0) => (value === null || value === undefined || Number.isNaN(value)) ? ""
+  : Number(value).toLocaleString("en-GB", { minimumFractionDigits: decimals, maximumFractionDigits: decimals });
+const sum = (values) => values.reduce((total, value) => total + (value || 0), 0);
+const ofYear = (name, year) => D[name].filter((row) => row.plan_year === year);
+const inArea = (bus) => state.area === "KH" ? D.domestic.includes(bus) : bus === state.area;
+const isDomestic = (bus) => D.domestic.includes(bus);
+const areaLabel = () => D.areas.find((area) => area.key === state.area).label;
+const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+const FONT = { family: "Calibri, Carlito, Arial, sans-serif", size: 13, color: "#1f2a37" };
+const CONFIG = { displaylogo: false, responsive: true, modeBarButtonsToRemove: ["lasso2d", "select2d"] };
+
+function layout(extra = {}) {
+  // The layout shared by every chart: quiet axes, legend below
+  const base = {
+    font: FONT, margin: { l: 58, r: 16, t: 10, b: 40 }, paper_bgcolor: "#fff", plot_bgcolor: "#fff",
+    legend: { orientation: "h", y: -0.16, x: 0 }, hovermode: "x unified",
+    xaxis: { gridcolor: "#eef1f5", linecolor: "#b9c2ce" },
+    yaxis: { gridcolor: "#eef1f5", linecolor: "#b9c2ce", zerolinecolor: "#b9c2ce" },
+  };
+  const merged = Object.assign({}, base, extra);
+  merged.xaxis = Object.assign({}, base.xaxis, extra.xaxis || {});
+  merged.yaxis = Object.assign({}, base.yaxis, extra.yaxis || {});
+  // an x-axis title sits where the legend would be: move the legend below it
+  if (extra.xaxis && extra.xaxis.title && !extra.legend) {
+    merged.legend = { orientation: "h", y: -0.3, x: 0 };
+    merged.margin = Object.assign({}, merged.margin, { b: 56 });
+  }
+  return merged;
+}
+
+function draw(id, traces, extra = {}) {
+  Plotly.react(id, traces, layout(extra), CONFIG);
+}
+
+function table(id, rows, columns) {
+  // columns: [{key, label, decimals}] ; decimals undefined means text
+  const target = document.getElementById(id);
+  if (!rows.length) { target.innerHTML = '<p class="note">Nothing to show.</p>'; return; }
+  let htmlText = "<table><thead><tr>";
+  for (const column of columns) {
+    htmlText += `<th class="${column.decimals === undefined ? "" : "n"}">${column.label}</th>`;
+  }
+  htmlText += "</tr></thead><tbody>";
+  for (const row of rows) {
+    htmlText += "<tr>";
+    for (const column of columns) {
+      const value = row[column.key];
+      if (column.decimals === undefined) {
+        const text = (value === null || value === undefined) ? "" : String(value);
+        htmlText += `<td>${text.replace(/&/g, "&amp;").replace(/</g, "&lt;")}</td>`;
+      } else {
+        htmlText += `<td class="n">${fmt(value, column.decimals)}</td>`;
+      }
+    }
+    htmlText += "</tr>";
+  }
+  target.innerHTML = htmlText + "</tbody></table>";
+}
+
+function anyTable(id, rows) {
+  // A table of whatever columns the rows have: numbers right-aligned, text as it is
+  if (!rows.length) { document.getElementById(id).innerHTML = '<p class="note">Nothing to show.</p>'; return; }
+  const columns = Object.keys(rows[0]).map((key) => {
+    const numeric = rows.every((row) => row[key] === null || typeof row[key] === "number");
+    const isYear = /year/.test(key);
+    return { key, label: key.replace(/_/g, " "), decimals: numeric ? (isYear ? undefined : 2) : undefined };
+  });
+  table(id, rows, columns);
+}
+
+function stackedBars(groups, technologies, valueOf) {
+  // One bar trace per technology; valueOf(group, technology) gives the height
+  const traces = [];
+  for (const technology of technologies) {
+    const values = groups.map((group) => valueOf(group, technology));
+    if (values.every((value) => Math.abs(value) < 1e-6)) continue;
+    traces.push({ type: "bar", name: technology, x: groups.map(String), y: values,
+                  marker: { color: D.colours[technology] || "#9aa3af" } });
+  }
+  return traces;
+}
+
+// Supply of an area in a year, GWh by technology: generation in the area, plus imports from neighbours
+function supplyByTechnology(year, bus) {
+  const wanted = (rowBus) => bus === "KH" ? isDomestic(rowBus) : rowBus === bus;
+  const result = {};
+  for (const row of ofYear("generation", year)) {
+    if (!wanted(row.bus) || row.technology === "Battery") continue;
+    result[row.technology] = (result[row.technology] || 0) + row.gwh;
+  }
+  for (const row of ofYear("links", year)) {
+    if (wanted(row.bus1) && !isDomestic(row.bus0)) result["Imports"] = (result["Imports"] || 0) + row.received_gwh;
+  }
+  return result;
+}
+
+function capacityByTechnology(year, bus) {
+  const wanted = (rowBus) => bus === "KH" ? isDomestic(rowBus) : rowBus === bus;
+  const result = {};
+  for (const row of ofYear("capacity", year)) {
+    if (wanted(row.bus)) result[row.technology] = (result[row.technology] || 0) + row.mw;
+  }
+  return result;
+}
+
+// =============================================================================================
+// Sections
+// =============================================================================================
+function renderTiles() {
+  const system = ofYear("system", state.year)[0];
+  const tiles = [
+    ["Demand", `${fmt(system.demand_gwh / 1000, 1)} TWh`, `peak ${fmt(system.peak_demand_mw)} MW`],
+    ["Installed capacity", `${fmt(system.installed_mw)} MW`, `${fmt(system.new_capacity_mw)} MW built this year`],
+    ["System cost", `${fmt(system.cost_musd)} MUSD/yr`, `${fmt(system.cost_usd_per_mwh, 1)} USD/MWh`],
+    ["Renewable share", `${fmt(system.renewable_share_pct, 0)}%`, `imports ${fmt(system.import_share_pct, 0)}%`],
+    ["Emissions", `${fmt(system.emissions_total_mt, 1)} Mt CO2`, `${fmt(system.emissions_kg_per_mwh)} kg/MWh`],
+    ["Imports", `${fmt(system.import_gwh)} GWh`, `exports ${fmt(system.export_gwh)} GWh`],
+    ["Unserved energy", `${fmt(system.unserved_gwh, 1)} GWh`, `${fmt(system.unserved_hours)} hours`],
+    ["Mean price", `${fmt(system.mean_price_usd_per_mwh, 1)} USD/MWh`, `curtailed ${fmt(system.curtailed_gwh)} GWh`],
+  ];
+  document.getElementById("tiles").innerHTML = tiles.map(
+    ([label, value, small]) => `<div class="tile"><span>${label}, ${state.year}</span><b>${value}</b><small>${small}</small></div>`
+  ).join("");
+}
+
+function renderPathway() {
+  const years = D.plan_years;
+  const capacity = Object.fromEntries(years.map((year) => [year, capacityByTechnology(year, state.area)]));
+  draw("c-path-capacity", stackedBars(years, D.order, (year, technology) => capacity[year][technology] || 0),
+       { barmode: "stack", xaxis: { type: "category" }, yaxis: { title: { text: "MW" } } });
+
+  const supply = Object.fromEntries(years.map((year) => [year, supplyByTechnology(year, state.area)]));
+  const energyTraces = stackedBars(years, D.order, (year, technology) => supply[year][technology] || 0);
+  const demand = years.map((year) => sum(ofYear("regions", year).filter((row) => inArea(row.bus)).map((row) => row.demand_gwh)));
+  energyTraces.push({ type: "scatter", mode: "lines+markers", name: "Demand", x: years.map(String), y: demand,
+                      line: { color: "#111", width: 2 } });
+  draw("c-path-energy", energyTraces, { barmode: "stack", xaxis: { type: "category" }, yaxis: { title: { text: "GWh" } } });
+
+  draw("c-path-built", stackedBars(years, D.order, (year, technology) =>
+         sum(ofYear("capacity", year).filter((row) => inArea(row.bus) && row.technology === technology).map((row) => row.built_this_year_mw))),
+       { barmode: "stack", xaxis: { type: "category" }, yaxis: { title: { text: "MW" } } });
+
+  const costTechnologies = [...D.order, "Transmission"];
+  draw("c-path-cost", stackedBars(years, costTechnologies, (year, technology) =>
+         sum(ofYear("cost_parts", year).filter((row) => row.technology === technology).map((row) => row.musd))),
+       { barmode: "stack", xaxis: { type: "category" }, yaxis: { title: { text: "million USD a year" } } });
+
+  const systems = years.map((year) => ofYear("system", year)[0]);
+  draw("c-path-emissions", [
+    { type: "bar", name: "Domestic plants", x: years.map(String), y: systems.map((row) => row.emissions_domestic_mt), marker: { color: "#96570F" } },
+    { type: "bar", name: "Imports", x: years.map(String), y: systems.map((row) => row.emissions_imports_mt), marker: { color: "#6B7280" } },
+    { type: "scatter", mode: "lines+markers", name: "Renewable share (right)", x: years.map(String), yaxis: "y2",
+      y: systems.map((row) => row.renewable_share_pct), line: { color: "#1BAF7A", width: 2 } },
+  ], { barmode: "stack", xaxis: { type: "category" }, yaxis: { title: { text: "Mt CO2" } },
+       yaxis2: { overlaying: "y", side: "right", range: [0, 100], showgrid: false, title: { text: "%" } },
+       margin: { l: 58, r: 50, t: 10, b: 40 } });
+
+  const metrics = [
+    ["demand_gwh", "Demand, GWh", 0], ["peak_demand_mw", "Peak demand, MW", 0], ["installed_mw", "Installed capacity, MW", 0],
+    ["new_capacity_mw", "Built this year, MW", 0], ["cost_musd", "System cost, MUSD/yr", 0],
+    ["capital_musd", "of which capital, MUSD/yr", 0], ["running_musd", "of which running, MUSD/yr", 0],
+    ["cost_usd_per_mwh", "Cost, USD/MWh", 1], ["mean_price_usd_per_mwh", "Mean marginal price, USD/MWh", 1],
+    ["import_gwh", "Imports, GWh", 0], ["import_share_pct", "Import share, %", 1],
+    ["renewable_share_pct", "Renewable share, %", 1], ["hydro_used_gwh", "Hydro used, GWh", 0],
+    ["curtailed_gwh", "Solar and wind curtailed, GWh", 0], ["unserved_gwh", "Unserved, GWh", 1],
+    ["emissions_total_mt", "Emissions, Mt CO2", 2], ["emissions_kg_per_mwh", "Emissions, kg CO2/MWh", 0],
+  ];
+  let htmlText = "<table><thead><tr><th></th>" + years.map((year) => `<th class="n">${year}</th>`).join("") + "</tr></thead><tbody>";
+  for (const [key, label, decimals] of metrics) {
+    htmlText += `<tr><td>${label}</td>` + systems.map((row) => `<td class="n">${fmt(row[key], decimals)}</td>`).join("") + "</tr>";
+  }
+  document.getElementById("t-system").innerHTML = htmlText + "</tbody></table>";
+}
+
+function renderNetwork() {
+  const position = Object.fromEntries(D.regions_input.map((row) => [row.bus, row]));
+  const links = ofYear("links", state.year);
+  const balance = Object.fromEntries(ofYear("regions", state.year).map((row) => [row.bus, row]));
+
+  // net flow per connection: positive from the first bus (alphabetically) to the second
+  const connections = {};
+  for (const link of links) {
+    const ends = [link.bus0, link.bus1].sort();
+    const key = ends.join("|");
+    if (!connections[key]) connections[key] = { a: ends[0], b: ends[1], net: 0, mw: 0 };
+    connections[key].net += (link.bus0 === ends[0] ? 1 : -1) * link.sent_gwh;
+    connections[key].mw = Math.max(connections[key].mw, link.p_nom_mw);
+  }
+
+  const traces = [];
+  const annotations = [];
+  for (const connection of Object.values(connections)) {
+    const from = position[connection.a];
+    const to = position[connection.b];
+    traces.push({ type: "scatter", mode: "lines", x: [from.longitude, to.longitude], y: [from.latitude, to.latitude],
+                  line: { color: "#9aa3af", width: 1.5 + 5 * Math.min(1, connection.mw / 1500) }, hoverinfo: "skip", showlegend: false });
+    const direction = connection.net >= 0 ? `${connection.a} to ${connection.b}` : `${connection.b} to ${connection.a}`;
+    annotations.push({ x: (from.longitude + to.longitude) / 2, y: (from.latitude + to.latitude) / 2, showarrow: false,
+                       text: `${fmt(Math.abs(connection.net))} GWh<br>${direction}<br>${fmt(connection.mw)} MW`,
+                       font: { size: 11, color: "#1f2a37" }, bgcolor: "rgba(255,255,255,0.85)" });
+  }
+  const buses = D.regions_input;
+  traces.push({
+    type: "scatter", mode: "markers+text", x: buses.map((row) => row.longitude), y: buses.map((row) => row.latitude),
+    text: buses.map((row) => row.label), textposition: "top center",
+    marker: { size: buses.map((row) => isDomestic(row.bus) ? 26 : 16), color: buses.map((row) => isDomestic(row.bus) ? "#1f497d" : "#9aa3af"),
+              line: { color: "#fff", width: 2 } },
+    hovertext: buses.map((row) => {
+      const here = balance[row.bus];
+      return here ? `${row.label}<br>demand ${fmt(here.demand_gwh)} GWh<br>generation ${fmt(here.generation_gwh)} GWh` : row.label;
+    }), hoverinfo: "text", showlegend: false,
+  });
+  draw("c-network", traces, { annotations, hovermode: "closest", margin: { l: 10, r: 10, t: 10, b: 10 },
+       xaxis: { visible: false }, yaxis: { visible: false, scaleanchor: "x" } });
+
+  const rows = ofYear("regions", state.year).map((row) => Object.assign({ label: D.labels[row.bus] || row.bus }, row));
+  table("t-regions", rows, [
+    { key: "label", label: "Node" }, { key: "demand_gwh", label: "Demand", decimals: 0 },
+    { key: "peak_demand_mw", label: "Peak, MW", decimals: 0 }, { key: "generation_gwh", label: "Generation", decimals: 0 },
+    { key: "received_gwh", label: "Received", decimals: 0 }, { key: "sent_gwh", label: "Sent", decimals: 0 },
+    { key: "storage_net_gwh", label: "Storage, net", decimals: 0 }, { key: "unserved_gwh", label: "Unserved", decimals: 1 },
+    { key: "mean_price_usd_per_mwh", label: "Mean price, USD/MWh", decimals: 1 },
+  ]);
+}
+
+function renderCapacity() {
+  const nodes = D.domestic;
+  const byNode = Object.fromEntries(nodes.map((bus) => [bus, capacityByTechnology(state.year, bus)]));
+  const traces = stackedBars(nodes, D.order, (bus, technology) => byNode[bus][technology] || 0);
+  for (const trace of traces) trace.x = nodes.map((bus) => D.labels[bus]);
+  draw("c-capacity", traces, { barmode: "stack", xaxis: { type: "category" }, yaxis: { title: { text: "MW" } } });
+
+  // what the model built and still stands, by technology and year of build
+  const rows = ofYear("capacity", state.year).filter((row) => inArea(row.bus) && (row.built_before_mw > 0 || row.built_this_year_mw > 0));
+  const technologies = D.order.filter((technology) => rows.some((row) => row.technology === technology));
+  const shades = ["#9db7d5", "#5b86b8", "#1f497d", "#0e2a4d", "#06162b"];
+  const vintageTraces = D.plan_years.filter((year) => year <= state.year).map((year, index) => ({
+    type: "bar", name: `built ${year}`, x: technologies, marker: { color: shades[index % shades.length] },
+    y: technologies.map((technology) => sum(rows.filter((row) => row.technology === technology).map((row) =>
+      row.built_year === year ? row.built_before_mw : (year === state.year && row.candidate ? row.built_this_year_mw : 0)))),
+  }));
+  draw("c-vintage", vintageTraces, { barmode: "stack", yaxis: { title: { text: "MW" } } });
+
+  // each candidate: what stands of it against its limit
+  const offered = {};
+  for (const row of ofYear("capacity", state.year)) {
+    if (!inArea(row.bus) || !(row.candidate || row.built_before_mw > 0)) continue;
+    if (!offered[row.plant]) offered[row.plant] = { plant: row.plant, technology: row.technology, bus: row.bus, before: 0, now: 0, room: null };
+    offered[row.plant].before += row.built_before_mw;
+    offered[row.plant].now += row.built_this_year_mw;
+    if (row.candidate) offered[row.plant].room = row.p_nom_max_mw;
+  }
+  const candidateRows = Object.values(offered).map((row) => Object.assign(row, {
+    total: row.before + row.now,
+    limit: row.room === null ? null : (Number.isFinite(row.room) && row.room < 1e9 ? row.room + row.before : null),
+  }));
+  table("t-candidates", candidateRows, [
+    { key: "plant", label: "Candidate" }, { key: "technology", label: "Technology" }, { key: "bus", label: "Node" },
+    { key: "before", label: "Built in earlier years, MW", decimals: 0 }, { key: "now", label: `Built in ${state.year}, MW`, decimals: 0 },
+    { key: "total", label: "Standing, MW", decimals: 0 }, { key: "limit", label: "Limit, MW (empty: none)", decimals: 0 },
+  ]);
+}
+
+function renderEnergy() {
+  const nodes = D.domestic;
+  const byNode = Object.fromEntries(nodes.map((bus) => [bus, supplyByTechnology(state.year, bus)]));
+  const traces = stackedBars(nodes, D.order, (bus, technology) => byNode[bus][technology] || 0);
+  for (const trace of traces) trace.x = nodes.map((bus) => D.labels[bus]);
+  const balance = Object.fromEntries(ofYear("regions", state.year).map((row) => [row.bus, row]));
+  traces.push({ type: "scatter", mode: "markers", name: "Demand", x: nodes.map((bus) => D.labels[bus]),
+                y: nodes.map((bus) => balance[bus].demand_gwh), marker: { color: "#111", size: 12, symbol: "line-ew-open", line: { width: 3 } } });
+  draw("c-energy", traces, { barmode: "stack", xaxis: { type: "category" }, yaxis: { title: { text: "GWh" } } });
+
+  const monthly = ofYear("monthly", state.year);
+  const monthTraces = [];
+  for (const technology of D.order) {
+    const rows = monthly.filter((row) => row.technology === technology);
+    if (!rows.length || rows.every((row) => Math.abs(row.gwh) < 1e-6)) continue;
+    const values = MONTHS.map((_, index) => (rows.find((row) => row.month === index + 1) || { gwh: 0 }).gwh);
+    monthTraces.push({ type: "bar", name: technology, x: MONTHS, y: values, marker: { color: D.colours[technology] } });
+  }
+  const demandRows = monthly.filter((row) => row.technology === "Demand");
+  monthTraces.push({ type: "scatter", mode: "lines+markers", name: "Demand", x: MONTHS,
+                     y: MONTHS.map((_, index) => (demandRows.find((row) => row.month === index + 1) || { gwh: 0 }).gwh),
+                     line: { color: "#111", width: 2 } });
+  draw("c-monthly", monthTraces, { barmode: "stack", yaxis: { title: { text: "GWh" } } });
+}
+
+// ---- hourly helpers ---------------------------------------------------------------------------
+function hourlyOf(year, area) {
+  const data = D.hourly[String(year)];
+  return { data, view: data.areas[area] };
+}
+
+function meanBy(values, keys, count, keep) {
+  // The mean of values per key (0 .. count-1), over the positions keep() accepts
+  const totals = new Array(count).fill(0);
+  const numbers = new Array(count).fill(0);
+  for (let index = 0; index < values.length; index++) {
+    if (keep && !keep(index)) continue;
+    totals[keys[index]] += values[index];
+    numbers[keys[index]] += 1;
+  }
+  return totals.map((total, key) => numbers[key] ? total / numbers[key] : null);
+}
+
+function renderDemand() {
+  const colours = ["#9db7d5", "#5b86b8", "#1f497d", "#0e2a4d"];
+  const dayTraces = [], monthTraces = [], durationTraces = [];
+  D.plan_years.forEach((year, index) => {
+    const { data, view } = hourlyOf(year, state.area);
+    const width = year === state.year ? 3 : 1.5;
+    const line = { color: colours[index % colours.length], width };
+    const hours = [...new Set(data.hour)].sort((a, b) => a - b);
+    const byHour = meanBy(view.demand, data.hour, 24);
+    dayTraces.push({ type: "scatter", mode: "lines", name: String(year), x: hours, y: hours.map((hour) => byHour[hour]), line });
+    const byMonth = meanBy(view.demand, data.month.map((month) => month - 1), 12);
+    monthTraces.push({ type: "scatter", mode: "lines+markers", name: String(year), x: MONTHS, y: byMonth, line });
+    const sorted = [...view.demand].sort((a, b) => b - a);
+    durationTraces.push({ type: "scatter", mode: "lines", name: String(year), line,
+                          x: sorted.map((_, position) => 100 * position / (sorted.length - 1)), y: sorted });
+  });
+  draw("c-demand-day", dayTraces, { xaxis: { title: { text: "hour of the day" } }, yaxis: { title: { text: "MW" }, rangemode: "tozero" } });
+  draw("c-demand-month", monthTraces, { yaxis: { title: { text: "MW" }, rangemode: "tozero" } });
+  draw("c-demand-duration", durationTraces, { xaxis: { title: { text: "% of the year" } }, yaxis: { title: { text: "MW" }, rangemode: "tozero" } });
+
+  const rows = D.demand_summary.map((row) => Object.assign({ label: D.labels[row.bus] || row.bus }, row));
+  table("t-demand", rows, [
+    { key: "label", label: "Node" }, { key: "year", label: "Year" }, { key: "kind", label: "" },
+    { key: "energy_gwh", label: "Energy, GWh", decimals: 0 }, { key: "peak_mw", label: "Peak, MW", decimals: 0 },
+    { key: "min_mw", label: "Minimum, MW", decimals: 0 }, { key: "load_factor", label: "Load factor", decimals: 2 },
+  ]);
+}
+
+function renderHydro() {
+  const rows = ofYear("hydro", state.year).filter((row) => inArea(row.bus));
+  const budget = MONTHS.map((_, index) => sum(rows.filter((row) => row.month === index + 1).map((row) => row.budget_gwh)));
+  const used = MONTHS.map((_, index) => sum(rows.filter((row) => row.month === index + 1).map((row) => row.used_gwh)));
+  draw("c-hydro", [
+    { type: "bar", name: "Budget", x: MONTHS, y: budget, marker: { color: "#bfe6d6" } },
+    { type: "bar", name: "Used", x: MONTHS, y: used, marker: { color: "#1BAF7A" } },
+  ], { barmode: "group", yaxis: { title: { text: "GWh" } } });
+
+  const plants = {};
+  for (const row of rows) {
+    if (!plants[row.plant]) plants[row.plant] = { plant: row.plant, bus: row.bus, budget: 0, used: 0 };
+    plants[row.plant].budget += row.budget_gwh;
+    plants[row.plant].used += row.used_gwh;
+  }
+  const sizes = Object.fromEntries(ofYear("plants", state.year).map((row) => [row.plant, row]));
+  const plantRows = Object.values(plants).map((row) => Object.assign(row, {
+    mw: sizes[row.plant] ? sizes[row.plant].mw : null,
+    factor: sizes[row.plant] ? sizes[row.plant].capacity_factor : null,
+    spilled: row.budget - row.used,
+  })).sort((a, b) => b.budget - a.budget);
+  table("t-hydro", plantRows, [
+    { key: "plant", label: "Plant" }, { key: "bus", label: "Node" }, { key: "mw", label: "MW", decimals: 0 },
+    { key: "budget", label: "Budget, GWh", decimals: 0 }, { key: "used", label: "Used, GWh", decimals: 0 },
+    { key: "spilled", label: "Not used, GWh", decimals: 0 }, { key: "factor", label: "Capacity factor", decimals: 2 },
+  ]);
+}
+
+function dispatchTraces(view, x, pick) {
+  // Stacked areas: supply above zero, use below; then the demand line. pick(values) reduces a series.
+  const traces = [];
+  const names = [...D.order, "Transfers"];
+  for (const name of names) {
+    if (view.supply[name]) {
+      traces.push({ type: "scatter", mode: "lines", stackgroup: "supply", name, x, y: pick(view.supply[name]),
+                    line: { width: 0, color: D.colours[name] }, fillcolor: D.colours[name], legendgroup: name });
+    }
+  }
+  for (const name of names) {
+    if (view.use[name]) {
+      traces.push({ type: "scatter", mode: "lines", stackgroup: "use", name: `${name} (charging / sent)`, x, y: pick(view.use[name]),
+                    line: { width: 0, color: D.colours[name] }, fillcolor: D.colours[name], legendgroup: name,
+                    showlegend: !view.supply[name] });
+    }
+  }
+  traces.push({ type: "scatter", mode: "lines", name: "Demand", x, y: pick(view.demand), line: { color: "#111", width: 1.5 } });
+  return traces;
+}
+
+function renderDispatch() {
+  const { data, view } = hourlyOf(state.year, state.area);
+  const start = new Date(data.start.replace(" ", "T") + "Z").getTime();
+  const times = view.demand.map((_, index) => new Date(start + index * data.step_hours * 3600000).toISOString().slice(0, 16).replace("T", " "));
+  draw("c-hourly", dispatchTraces(view, times, (values) => values),
+       { yaxis: { title: { text: "MW" } }, xaxis: { type: "date" }, legend: { orientation: "h", y: -0.12, x: 0 } });
+
+  const hours = [...new Set(data.hour)].sort((a, b) => a - b);
+  const seasons = [["c-day-dry", (month) => month >= 11 || month <= 4], ["c-day-wet", (month) => month >= 5 && month <= 10]];
+  for (const [id, inSeason] of seasons) {
+    const pick = (values) => {
+      const byHour = meanBy(values, data.hour, 24, (index) => inSeason(data.month[index]));
+      return hours.map((hour) => byHour[hour]);
+    };
+    draw(id, dispatchTraces(view, hours, pick), { yaxis: { title: { text: "MW" } }, xaxis: { title: { text: "hour of the day" } } });
+  }
+}
+
+function renderTrade() {
+  const links = ofYear("links", state.year);
+  const names = links.map((row) => row.link);
+  const colour = links.map((row) => isDomestic(row.bus0) && isDomestic(row.bus1) ? "#1f497d" : "#6B7280");
+  draw("c-links", [{ type: "bar", x: names, y: links.map((row) => row.sent_gwh), marker: { color: colour }, name: "Sent" }],
+       { yaxis: { title: { text: "GWh" } }, showlegend: false, margin: { l: 58, r: 16, t: 10, b: 90 } });
+  draw("c-congestion", [{ type: "bar", x: names, y: links.map((row) => row.hours_full), marker: { color: colour }, name: "Hours" }],
+       { yaxis: { title: { text: "hours" } }, showlegend: false, margin: { l: 58, r: 16, t: 10, b: 90 } });
+  table("t-links", links, [
+    { key: "link", label: "Link" }, { key: "connection", label: "Connection" }, { key: "p_nom_mw", label: "MW", decimals: 0 },
+    { key: "may_flow", label: "May carry power" }, { key: "sent_gwh", label: "Sent, GWh", decimals: 0 },
+    { key: "received_gwh", label: "Received, GWh", decimals: 0 }, { key: "utilisation_pct", label: "Use, %", decimals: 1 },
+    { key: "hours_full", label: "Hours at the limit", decimals: 0 }, { key: "price_usd_per_mwh", label: "Charge, USD/MWh", decimals: 2 },
+  ]);
+}
+
+function renderPrices() {
+  const prices = D.prices[String(state.year)];
+  const data = D.hourly[String(state.year)];
+  const colours = { 0: "#1f497d", 1: "#EDA100" };
+  const durationTraces = [], monthTraces = [];
+  D.domestic.forEach((bus, index) => {
+    const values = prices[bus];
+    const sorted = [...values].sort((a, b) => b - a);
+    const line = { color: colours[index % 2], width: 2 };
+    durationTraces.push({ type: "scatter", mode: "lines", name: D.labels[bus], line,
+                          x: sorted.map((_, position) => 100 * position / (sorted.length - 1)), y: sorted });
+    monthTraces.push({ type: "scatter", mode: "lines+markers", name: D.labels[bus], line, x: MONTHS,
+                       y: meanBy(values, data.month.map((month) => month - 1), 12) });
+  });
+  const cap = Math.max(...D.domestic.map((bus) => [...prices[bus]].sort((a, b) => b - a)[Math.floor(prices[bus].length * 0.01)]));
+  draw("c-price", durationTraces, { xaxis: { title: { text: "% of the year" } },
+       yaxis: { title: { text: "USD/MWh" }, range: [0, Math.max(10, cap * 1.3)] } });
+  draw("c-price-month", monthTraces, { yaxis: { title: { text: "USD/MWh" }, rangemode: "tozero" } });
+}
+
+function renderCosts() {
+  const parts = ofYear("cost_parts", state.year);
+  const kinds = ["capital", "running"];
+  const technologies = [...D.order, "Transmission"];
+  const traces = stackedBars(kinds, technologies, (kind, technology) =>
+    sum(parts.filter((row) => row.kind === kind && row.technology === technology).map((row) => row.musd)));
+  draw("c-costs", traces, { barmode: "stack", xaxis: { type: "category" }, yaxis: { title: { text: "million USD a year" } } });
+  const rows = [...parts].sort((a, b) => b.musd - a.musd);
+  rows.push({ part: "Total", kind: "", musd: sum(parts.map((row) => row.musd)) });
+  table("t-costs", rows, [{ key: "part", label: "Item" }, { key: "kind", label: "Kind" }, { key: "musd", label: "Million USD a year", decimals: 1 }]);
+
+  table("t-input-costs", ofYear("input_costs", state.year), [
+    { key: "item", label: "Item" }, { key: "kind", label: "Kind" },
+    { key: "overnight_usd_per_kw", label: "Overnight, USD/kW", decimals: 0 }, { key: "lifetime_years", label: "Lifetime, years", decimals: 0 },
+    { key: "capital_usd_per_kw_year", label: "Capital, USD/kW/yr", decimals: 1 },
+    { key: "fuel_usd_per_mwh_th", label: "Fuel, USD/MWh fuel", decimals: 1 }, { key: "efficiency", label: "Efficiency", decimals: 2 },
+    { key: "marginal_cost_usd_per_mwh", label: "Running cost, USD/MWh", decimals: 1 },
+    { key: "tco2_per_mwh_electric", label: "t CO2/MWh", decimals: 3 },
+  ]);
+}
+
+function renderPlants() {
+  const order = Object.fromEntries(D.order.map((technology, index) => [technology, index]));
+  const rows = ofYear("plants", state.year).filter((row) => inArea(row.bus))
+    .sort((a, b) => (order[a.technology] - order[b.technology]) || (b.mw - a.mw));
+  table("t-plants", rows, [
+    { key: "plant", label: "Plant" }, { key: "technology", label: "Technology" }, { key: "bus", label: "Node" },
+    { key: "mw", label: "MW", decimals: 1 }, { key: "existing_mw", label: "of which existing or committed", decimals: 1 },
+    { key: "built_by_model_mw", label: "of which built by the model", decimals: 1 }, { key: "gwh", label: "GWh", decimals: 0 },
+    { key: "capacity_factor", label: "Capacity factor", decimals: 2 }, { key: "curtailed_gwh", label: "Curtailed, GWh", decimals: 0 },
+    { key: "discharge_gwh", label: "Battery discharge, GWh", decimals: 0 }, { key: "running_cost_musd", label: "Running cost, MUSD", decimals: 1 },
+  ]);
+}
+
+function renderInputs() {
+  table("t-issues", D.issues, [{ key: "area", label: "Area" }, { key: "issue", label: "Issue" }]);
+  table("t-settings", D.settings, [{ key: "key", label: "Setting" }, { key: "value", label: "Value" }, { key: "description", label: "What it does" }]);
+  const holder = document.getElementById("input-tables");
+  holder.innerHTML = "";
+  for (const name of Object.keys(D.inputs)) {
+    const details = document.createElement("details");
+    details.innerHTML = `<summary>Input table: ${name} (${D.inputs[name].length} rows)</summary><div class="scroll" id="in-${name}"></div>`;
+    holder.appendChild(details);
+    anyTable(`in-${name}`, D.inputs[name]);
+  }
+}
+
+// =============================================================================================
+// All data: every input and result file, packed inside the page
+// =============================================================================================
+const explorer = { file: null, header: [], rows: [], shown: [], page: 0, perPage: 200, cache: {} };
+
+async function unpack(file) {
+  // The file's CSV text: base64 -> bytes -> gunzip -> text. Kept after the first time.
+  if (explorer.cache[file.file]) return explorer.cache[file.file];
+  const binary = atob(file.data);
+  const bytes = new Uint8Array(binary.length);
+  for (let index = 0; index < binary.length; index++) bytes[index] = binary.charCodeAt(index);
+  const stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream("gzip"));
+  const text = (await new Response(stream).text()).replace(/^﻿/, "");
+  explorer.cache[file.file] = text;
+  return text;
+}
+
+function parseCsv(text) {
+  // Rows of cells. A cell in double quotes may hold commas, line breaks and doubled quotes.
+  const rows = [];
+  let row = [];
+  let cell = "";
+  let quoted = false;
+  for (let index = 0; index < text.length; index++) {
+    const character = text[index];
+    if (quoted) {
+      if (character === '"' && text[index + 1] === '"') { cell += '"'; index++; }
+      else if (character === '"') quoted = false;
+      else cell += character;
+    } else if (character === '"') quoted = true;
+    else if (character === ",") { row.push(cell); cell = ""; }
+    else if (character === "\n") { row.push(cell); rows.push(row); row = []; cell = ""; }
+    else if (character !== "\r") cell += character;
+  }
+  if (cell !== "" || row.length) { row.push(cell); rows.push(row); }
+  return rows;
+}
+
+function saveText(name, text) {
+  // Hand a text to the browser as a file to save
+  const link = document.createElement("a");
+  link.href = URL.createObjectURL(new Blob([text], { type: "text/csv;charset=utf-8" }));
+  link.download = name;
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+}
+
+function drawExplorerPage() {
+  const pages = Math.max(1, Math.ceil(explorer.shown.length / explorer.perPage));
+  explorer.page = Math.min(Math.max(explorer.page, 0), pages - 1);
+  const first = explorer.page * explorer.perPage;
+  const rows = explorer.shown.slice(first, first + explorer.perPage);
+
+  // a column is numeric when every cell shown is a number or empty
+  const numeric = explorer.header.map((_, column) =>
+    rows.length > 0 && rows.every((row) => row[column] === "" || row[column] === undefined || !Number.isNaN(Number(row[column]))));
+  const escape = (value) => String(value === undefined ? "" : value).replace(/&/g, "&amp;").replace(/</g, "&lt;");
+
+  let htmlText = "<table><thead><tr>";
+  explorer.header.forEach((name, column) => { htmlText += `<th class="${numeric[column] ? "n" : ""}">${escape(name)}</th>`; });
+  htmlText += "</tr></thead><tbody>";
+  for (const row of rows) {
+    htmlText += "<tr>";
+    explorer.header.forEach((_, column) => { htmlText += `<td class="${numeric[column] ? "n" : ""}">${escape(row[column])}</td>`; });
+    htmlText += "</tr>";
+  }
+  document.getElementById("t-data").innerHTML = htmlText + "</tbody></table>";
+
+  const last = Math.min(first + explorer.perPage, explorer.shown.length);
+  const filtered = explorer.shown.length === explorer.rows.length ? "" : ` (of ${fmt(explorer.rows.length)} in the file)`;
+  document.getElementById("data-count").textContent = explorer.shown.length
+    ? `Rows ${fmt(first + 1)} to ${fmt(last)} of ${fmt(explorer.shown.length)}${filtered}` : "No rows match.";
+  document.getElementById("data-previous").disabled = explorer.page === 0;
+  document.getElementById("data-next").disabled = explorer.page >= pages - 1;
+}
+
+function filterExplorer() {
+  const wanted = document.getElementById("data-filter").value.trim().toLowerCase();
+  explorer.shown = wanted
+    ? explorer.rows.filter((row) => row.some((cell) => String(cell).toLowerCase().includes(wanted)))
+    : explorer.rows;
+  explorer.page = 0;
+  drawExplorerPage();
+}
+
+async function showFile(name) {
+  const file = D.files.find((entry) => entry.file === name);
+  explorer.file = file;
+  document.getElementById("data-what").textContent =
+    `${file.what} ${fmt(file.rows)} rows, ${fmt(file.columns)} columns, ${fmt(file.kb)} kB as CSV.`;
+  document.getElementById("t-data").innerHTML = '<p class="note">Unpacking...</p>';
+  const parsed = parseCsv(await unpack(file));
+  explorer.header = parsed[0] || [];
+  explorer.rows = parsed.slice(1);
+  filterExplorer();
+}
+
+function startExplorer() {
+  if (typeof DecompressionStream === "undefined") {
+    document.getElementById("data-what").textContent =
+      "This browser cannot unpack the data held in the page. Open the report in a current Edge, Chrome, Firefox or Safari.";
+    return;
+  }
+  // the list of files, grouped
+  const pick = document.getElementById("pick-file");
+  const groups = [...new Set(D.files.map((file) => file.group))];
+  pick.innerHTML = groups.map((group) =>
+    `<optgroup label="${group}">` + D.files.filter((file) => file.group === group)
+      .map((file) => `<option value="${file.file}">${file.file}</option>`).join("") + "</optgroup>").join("");
+
+  pick.addEventListener("change", () => showFile(pick.value));
+  document.getElementById("data-filter").addEventListener("input", filterExplorer);
+  document.getElementById("data-previous").addEventListener("click", () => { explorer.page--; drawExplorerPage(); });
+  document.getElementById("data-next").addEventListener("click", () => { explorer.page++; drawExplorerPage(); });
+  document.getElementById("data-save").addEventListener("click", async () => {
+    saveText(explorer.file.file.split("/").pop(), await unpack(explorer.file));
+  });
+
+  // the index of everything the page holds
+  const total = sum(D.files.map((file) => file.kb)) / 1024;
+  document.getElementById("data-total").textContent =
+    `${D.files.length} files, ${fmt(total, 1)} MB as CSV. The solved networks (networks/network_<year>.nc) are not in the page.`;
+  table("t-files", D.files, [{ key: "group", label: "Group" }, { key: "file", label: "File" }, { key: "what", label: "What it holds" },
+    { key: "rows", label: "Rows", decimals: 0 }, { key: "columns", label: "Columns", decimals: 0 }]);
+
+  showFile(D.files[0].file);
+}
+
+// =============================================================================================
+// Page
+// =============================================================================================
+function renderPdp() {
+  const section = document.getElementById("t-pdp");
+  if (!D.pdp || D.pdp.length === 0) {
+    section.innerHTML = '<p class="note">This run does not carry the PDP source tables.</p>';
+    return;
+  }
+  const columns = [{ key: "technology", label: "Technology" }];
+  for (const year of D.plan_years) {
+    columns.push({ key: `pdp_${year}`, label: `PDP ${year}`, decimals: 0 });
+    columns.push({ key: `model_${year}`, label: `Model ${year}`, decimals: 0 });
+  }
+  table("t-pdp", D.pdp, columns);
+}
+
+function renderAll() {
+  renderTiles();
+  renderPathway();
+  renderNetwork();
+  renderCapacity();
+  renderEnergy();
+  renderDemand();
+  renderHydro();
+  renderDispatch();
+  renderTrade();
+  renderPrices();
+  renderCosts();
+  renderPlants();
+}
+
+function start() {
+  document.getElementById("title").textContent = `PyPSA-KH results: ${D.run}`;
+  document.getElementById("subtitle").textContent =
+    `Cambodia, ${D.regions_input.filter((region) => region.domestic === true || region.domestic === "True").length} node(s). Plan years ${D.plan_years.join(", ")}, ${D.resolution_hours}-hour time steps, ` +
+    `discount rate ${fmt(100 * D.discount_rate, 1)}%. Run finished ${D.finished}.`;
+  document.getElementById("footer").textContent =
+    `Scenario: ${D.scenario}. Solved in ${fmt(D.wall_seconds / 60, 1)} minutes with PyPSA ${D.versions.pypsa}. ` +
+    `Money is constant USD; costs are per year and not discounted between plan years.`;
+  document.getElementById("list-findings").innerHTML = D.findings.map((line) => `<li>${line}</li>`).join("");
+
+  const pickYear = document.getElementById("pick-year");
+  pickYear.innerHTML = D.plan_years.map((year) => `<option value="${year}">${year}</option>`).join("");
+  pickYear.addEventListener("change", () => { state.year = Number(pickYear.value); renderAll(); });
+  const pickArea = document.getElementById("pick-area");
+  pickArea.innerHTML = D.areas.map((area) => `<option value="${area.key}">${area.label}</option>`).join("");
+  pickArea.addEventListener("change", () => { state.area = pickArea.value; renderAll(); });
+
+  renderInputs();
+  renderPdp();
+  renderAll();
+  startExplorer();
+}
+start();
+</script>
+</body>
+</html>

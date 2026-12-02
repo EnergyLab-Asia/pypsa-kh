@@ -1,0 +1,6 @@
+candidate,active,bus,carrier,profile,p_nom_min_mw,p_nom_max_mw,note
+solar west,False,KH,solar,solar west,0.0,267470.0,"West of the Mekong. Potential: asean-energy-model renewable screening (eligible land x 4.6 MW/km2), an estimate. Profile: ERA5 2013, the node's average."
+onwind west,False,KH,onwind,onwind west,0.0,40460.0,"West of the Mekong. Potential: the screening's estimate (eligible land x 3 MW/km2) on the windiest 25% of the node's ERA5 cells (mean 4.3 m/s at 100 m). Profile: ERA5 2013, Vestas V112 3 MW. ERA5 understates wind on ridges."
+solar east,False,KH,solar,solar east,0.0,89450.0,"East of the Mekong. Potential: asean-energy-model renewable screening (eligible land x 4.6 MW/km2), an estimate. Profile: ERA5 2013, the node's average."
+onwind east,False,KH,onwind,onwind east,0.0,22050.0,"East of the Mekong. Potential: the screening's estimate (eligible land x 3 MW/km2) on the windiest 25% of the node's ERA5 cells (mean 4.4 m/s at 100 m). Profile: ERA5 2013, Vestas V112 3 MW. ERA5 understates wind on ridges."
+battery,False,KH,battery,,0.0,,Lithium-ion; hours of storage: the setting costs.battery_hours.
