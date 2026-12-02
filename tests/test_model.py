@@ -46,22 +46,39 @@ def test_imports_are_the_pdp_phases(baseline):
         assert by_neighbour.sum()["TH"] == pytest.approx(thailand)
 
 
-def test_pdp_fleet_in_2040_is_the_reports():
-    """Scenario pdp_scenario4 has the capacity the ADB report states for 2040 (hydro by plant: +/- 1%)."""
+def test_pdp_fleet_in_2040_follows_the_register():
+    """Scenario pdp_scenario4 in 2040: the plants standing (GEM, Sep 2026) plus the PDP's additions.
+
+    It differs from the ADB report's stated 2040 capacity where GEM is newer: Botum Sakor coal
+    (the PDP's Royal Group, 700 MW) is cancelled and built as 900 MW of LNG; the dual-fuel engines
+    are 800 MW, not 490; standing solar is IRENA's 878 MW, not the PDP's 705.
+    """
     scenario = inputs.read_scenario(ROOT / "scenario_data" / "pdp_scenario4")
+
     def standing(table, carrier=None):
         rows = inputs.in_service_rows(table, 2040)
         if carrier is not None:
             rows = rows[rows["carrier"] == carrier]
         return rows["p_nom_mw"].sum()
 
-    assert standing(scenario.dispatchable_plants, "coal") == pytest.approx(2266)
-    assert standing(scenario.dispatchable_plants, "hfo") == pytest.approx(490)
-    assert standing(scenario.dispatchable_plants, "lng") == pytest.approx(900)
-    assert standing(scenario.dispatchable_plants, "biomass") == pytest.approx(198)
-    assert standing(scenario.renewable_plants) == pytest.approx(3155)
+    assert standing(scenario.dispatchable_plants, "coal") == pytest.approx(1730, abs=1)
+    assert standing(scenario.dispatchable_plants, "hfo") == pytest.approx(800, abs=1)        # GEM: 200.3 + 200 + 200 + 200.2
+    assert standing(scenario.dispatchable_plants, "lng") == pytest.approx(900 + 900)     # Botum Sakor + PDP CCGTs
+    assert standing(scenario.dispatchable_plants, "biomass") == pytest.approx(107 + 172, abs=1)  # standing + PDP's yearly plants
+    assert standing(scenario.renewable_plants) == pytest.approx(878 + 2450, abs=1)              # IRENA 2024 + PDP 2026-2040
     assert standing(scenario.storage_plants) == pytest.approx(620)
-    assert standing(scenario.hydro_plants) == pytest.approx(2973, rel=0.01)
+    assert standing(scenario.hydro_plants) == pytest.approx(2973, rel=0.01)                # the PDP's 2040 hydro
+
+
+def test_hydro_energy_is_plausible(baseline):
+    """GloFAS 2013 hydro: the operating fleet's capacity factor is near EIA's national 0.47 (2021-2023)."""
+    hydro = baseline.hydro_plants
+    operating = hydro[(hydro["status"] == "operating") & hydro["active"]]
+    capacity_factor = operating["annual_gwh"].sum() / (operating["p_nom_mw"].sum() * 8.76)
+    assert 0.40 < capacity_factor < 0.60
+    # every plant's monthly profile is a column of hydro_monthly that adds to 1
+    for column in hydro.loc[hydro["active"], "monthly_profile"].unique():
+        assert baseline.hydro_monthly[column].sum() == pytest.approx(1, abs=1e-3), column
 
 
 def test_unknown_setting_is_refused():

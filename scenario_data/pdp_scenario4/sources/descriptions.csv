@@ -10,3 +10,5 @@ fleet_before_2022.csv,Worked out: the fleet standing before 2022 (stated 2030 le
 investment_generation_musd.csv,"ADB PDP Figure 5: generation investment, million USD of 2019."
 investment_transmission_musd.csv,"ADB PDP Figure 7: transmission investment, million USD of 2019."
 implied_unit_costs.csv,Worked out: USD/kW implied by Figure 5 and the MW of Table 4.
+cambodia_generators.csv,"Every Cambodian generator: GEM (Sep 2026), WRI / ODC, PDP Table 4; MW, status, year, site."
+glofas_hydro_2013.csv,"Each hydro plant's GloFAS 2013 flow, design flow, energy per MW and monthly shares."

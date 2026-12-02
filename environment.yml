@@ -1,6 +1,8 @@
 # conda env create -f environment.yml
 # conda activate pypsa-kh
-# (The PyPSA-LA environment, pypsa-la, has everything here too and runs this model as it is.)
+#
+# One environment for the model and for the tools that prepare its inputs (src/tools/).
+# The model alone needs only the first two groups.
 name: pypsa-kh
 channels:
   - conda-forge
@@ -15,10 +17,17 @@ dependencies:
   - pandas>=2.2
   - xarray
   - netcdf4
-  # inputs: the Excel workbook
-  - openpyxl
-  # report
-  - plotly>=6
-  # tests
+  - openpyxl            # the Excel workbook
+  - plotly>=6           # the HTML reports
   - pytest
+  # input tools: maps, GloFAS hydro, basin and cascade pages, input report
+  - geopandas
+  - shapely>=2
+  - rasterio            # the solar and wind atlas rasters
+  - scipy
+  - matplotlib
+  - folium              # the interactive cascades map
+  # downloads (only to fetch new weather or river data)
+  - cdsapi              # GloFAS and ERA5 from Copernicus; needs a key in ~/.cdsapirc
+  - atlite              # ERA5 cutouts
   # src/tools/digitise_adb_pdp.py also needs pdftotext (xpdf 4 or poppler) on the PATH

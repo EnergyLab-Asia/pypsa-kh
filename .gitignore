@@ -5,6 +5,10 @@ results/
 # tables, weather profiles). Kept outside git and shared separately; see README, "Fixed data".
 fixed_data/
 
+# Input analysis: the maps, the hydro basin and cascade pages, and the input inspection page, made by
+# the tools in src/tools/ from fixed_data/ and scenario_data/. Shared as HTML, rebuilt at any time.
+input_analysis/
+
 # Scenario folders made from a workbook or by hand; the two built scenarios are tracked
 scenario_data/*/
 !scenario_data/baseline/
@@ -31,3 +35,5 @@ linopy-*
 .idea/
 .DS_Store
 Thumbs.db
+
+*.zip
